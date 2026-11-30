@@ -264,7 +264,7 @@ class SoulServiceClient:
         if settings:
             data["settings"] = settings
         session = await self._get_session()
-        async with session.patch(
+        async with session.put(
             self._persistent_sessions_url(session_id), json=data
         ) as response:
             if response.status != 200:
