@@ -567,7 +567,7 @@ class TestSoulServiceClientExecute:
         response = AsyncMock()
         response.status = 200
         response.json.return_value = payload
-        session = _mock_session(response, method="patch")
+        session = _mock_session(response, method="put")
         client = SoulServiceClient("http://localhost:4105")
         client._session = session
         default_model = {"model_preset": "gemini-4-argon"}
@@ -581,9 +581,9 @@ class TestSoulServiceClientExecute:
         )
 
         assert result == payload
-        url, = session.patch.call_args.args
+        url, = session.put.call_args.args
         assert url == "http://localhost:4105/api/persistent-sessions/pas-1"
-        assert session.patch.call_args.kwargs["json"] == {
+        assert session.put.call_args.kwargs["json"] == {
             "display_name": "channel PAS",
             "settings": {
                 "default_model": default_model,
