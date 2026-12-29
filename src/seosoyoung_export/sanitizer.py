@@ -38,8 +38,8 @@ def verify_no_raw_ids(text, raw_ids):
 
 REFERENCE = re.compile(
     "(?:"
-    r"""(?P<arg>(?:(?:root_|parent_|body_)?node_id|card_id)["']?\s*[:=]\s*["']?|/api/tree/)|"""
-    r"""(?P<call>(?:mcp__atom__)?compile_subtree\(\s*(?:node_id\s*=\s*)?["']?)|"""
+    r"""(?P<arg>(?:(?:root_|parent_|body_)?node_id|card_id)(?:\\?["'])?\s*[:=]\s*(?:\\?["'])?|/api/tree/)|"""
+    r"""(?P<call>(?:mcp__atom__)?compile_subtree\(\s*(?:node_id\s*=\s*)?(?:\\?["'])?)|"""
     r"""(?:「[^」\n]+」\s*)?(?:(?:\[[^\]\n]*\])?\(https?://[^/\s]+/#|https?://[^/\s]+/#|(?:node|card):)?"""
     + ")(?P<id>"
     + UUID
@@ -49,6 +49,11 @@ CALL = re.compile(
     r"""load_skill\(\s*name\s*=\s*['"]([^'"]+)['"][^)]*\)|(?:call|pick|include|catalog):\s*['"]?([\w.-]+)['"]?"""
 )
 FENCE = re.compile(r"(?ms)^[ \t]*```(?P<lang>[^`\n]*)\n(?P<body>.*?)^[ \t]*```[ \t]*$")
+# 코드 블록은 통째로 먼저 잡아 두고, 그 밖에서 백틱 하나로 감싼 링크를 찾는다
+WRAPPED_LINK = re.compile(
+    r"(?ms)(?P<fence>^[ \t]*```.*?^[ \t]*```[ \t]*$)|"
+    r"(?<!`)`(?P<link>\[[^\]\n]+\]\([^)\n]+\))`(?!`)"
+)
 
 
 class Sanitizer:
@@ -73,6 +78,8 @@ class Sanitizer:
             )
 
     def clean(self, d, text):
+        links = set()
+
         def replace(m):
             key = m["id"].lower()
             if key not in self.internal and not (m["arg"] or m["call"]):
@@ -87,7 +94,9 @@ class Sanitizer:
             if m["arg"]:
                 return m["arg"] + target.id
             rel = os.path.relpath(target.path, os.path.dirname(d.path))
-            return f"[{target.meta['title']}]({quote(rel)})"
+            link = f"[{target.meta['title']}]({quote(rel)})"
+            links.add(link)
+            return link
 
         def call(m):
             name = m[1] or m[2]
@@ -135,4 +144,6 @@ class Sanitizer:
                 return ""
             return m[0]
 
-        return FENCE.sub(fence, text)
+        text = FENCE.sub(fence, text)
+        # 여기서 만든 링크만 푼다. 원문의 링크 문법 예시는 코드 표시를 유지한다
+        return WRAPPED_LINK.sub(lambda m: m["link"] if m["link"] in links else m[0], text)

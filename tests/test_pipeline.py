@@ -82,6 +82,31 @@ when: keep
     assert not any(s in text for s in ("python", "example", "()", "`` "))
 
 
+def test_backticked_reference_becomes_link(run, tmp_path):
+    key = uid(3)
+    body = f"""see `{key}` and ``{key}`` as `[text](url)`
+```text
+`{key}`
+```"""
+    run(node(2, "open", body), node(3, "target", "payload"))
+    text = (tmp_path / "docs/skills/open.md").read_text().split("---\n")[-1]
+    assert "see [target](target.md) and ``[target](target.md)`` as `[text](url)`" in text
+    assert "```text\n`[target](target.md)`\n```" in text
+
+
+def test_escaped_quote_reference(run, tmp_path):
+    key = uid(99)
+    body = (
+        f'compile_subtree(node_id=\\"{key}\\", depth=0) '
+        f'compile_subtree(\\"{key}\\") node_id=\\"{key}\\"'
+    )
+    run(node(2, "open", body))
+    text = (tmp_path / "docs/skills/open.md").read_text()
+    assert 'compile_subtree(node_id=\\"<PRIVATE_NODE_ID>\\", depth=0)' in text
+    assert 'compile_subtree(\\"<PRIVATE_NODE_ID>\\")' in text
+    assert 'node_id=\\"<PRIVATE_NODE_ID>\\"' in text
+
+
 def test_redaction_and_catalog(run, tmp_path):
     cfg = tmp_path / "config.yaml"
     data = yaml.safe_load(cfg.read_text())
