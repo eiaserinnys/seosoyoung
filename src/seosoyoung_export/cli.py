@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -52,6 +53,8 @@ def main(argv=None):
     m.add_argument("--tag", default="no-export")
     m.add_argument("--dry-run", action="store_true")
     e.add_argument("--config", type=Path, default=Path("config/export.yaml"))
+    e.add_argument("--redaction-rules", type=Path)
+    v.add_argument("--blocklist", type=Path)
     e.add_argument("--out", type=Path, required=True)
     e.add_argument("--prev-manifest", type=Path)
     s.add_argument("--manifest", type=Path)
@@ -94,8 +97,9 @@ def main(argv=None):
                     a.out,
                     prev,
                     a.report_dir,
+                    a.redaction_rules,
                 )
-    except (ValueError, KeyError, OSError, yaml.YAMLError) as exc:
+    except (re.error, ValueError, KeyError, OSError, yaml.YAMLError) as exc:
         print(exc, file=sys.stderr)
         return 1
     return 0

@@ -4,6 +4,7 @@ from unittest.mock import patch
 from conftest import node, uid
 
 from seosoyoung_export.cli import main
+from seosoyoung_export.sanitizer import public_id
 from seosoyoung_export.screener import scan
 
 
@@ -49,7 +50,7 @@ def test_gate(http, run, tmp_path, monkeypatch):
     assert json.loads(report.read_text())["flagged_items"][0]["score_10"] == 5
     assert main(verify) != 0
     approvals = tmp_path / "ok.yaml"
-    approvals.write_text(f"approved_node_ids: ['{uid(2)}']")
+    approvals.write_text(f"approved_node_ids: ['{public_id(uid(2))}']")
     assert main([*verify, "--approvals", str(approvals)]) == 0
     run(node(2, "a", "글" * 21000), node(3, "b", "sk-" + "x" * 30), previous=True)
     assert main([*screen, "--incremental"]) == 0
@@ -63,7 +64,7 @@ def test_empty_and_ranked_report(http, run, tmp_path, monkeypatch):
 
     monkeypatch.setenv("TYPESAFE_API_KEY", "fixture")
     m = run(node(2, "empty"), node(3, "high", "a@demo.test"))
-    item = m["items"][uid(2)]
+    item = m["items"][public_id(uid(2))]
     (tmp_path / item["path"]).write_bytes(b"")
     item["sha256"] = sha256(b"").hexdigest()
     (tmp_path / "data/manifest.json").write_text(json.dumps(m, ensure_ascii=False))

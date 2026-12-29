@@ -10,3 +10,74 @@ roots:
   - {"node_id":"d09c9d6b-7883-4154-8d74-9db3e92a5669","category":"rule","subcategory":"writer","mode":"rules","output_dir":"docs/rules/writer"}
   - {"node_id":"9542295f-6f69-4e7f-95cd-7ce0fbe3512b","category":"skill","subcategory":"common","mode":"skills","output_dir":"docs/skills"}
   - {"node_id":"a715cf8f-dfa8-4300-b922-5ca231cac6ca","category":"catalog","subcategory":"common","mode":"catalogs","output_dir":"docs/catalogs"}
+
+profiles:
+  - id: common
+    label: 공통
+    inherits_from: []
+    rule_root_ids: ["8e88bd92-b9b1-47f4-b630-623529b9b741"]
+    scoped_root_ids: ["1abb269a-225a-480d-b818-bca91e706894", "cd7defd5-6a5c-4b5a-8501-c3816588caa3"]
+    pinned_skill_root_ids: []
+    extended_skill_root_ids: []
+  - id: claude
+    label: Claude Code 공통
+    inherits_from: [common]
+    rule_root_ids: ["73fa7cb9-238f-4129-8455-2a8963e14bd6"]
+  - id: coding
+    label: 코딩 에이전트 공통
+    inherits_from: [common]
+    rule_root_ids: ["0400eb6c-b649-4535-bc61-5c379cf5fe01"]
+  - id: seosoyoung
+    label: 서소영
+    inherits_from: [common, claude, coding]
+    rule_root_ids: ["763da985-cc46-4104-a5fe-601f3c8e4f0c"]
+    pinned_skill_root_ids: ["44063655-f9dd-45de-a221-a258d3cf936a"]
+    extended_skill_root_ids: ["392e4a13-3b42-45b6-900c-78c90c0240b4"]
+  - id: writer
+    label: 작가 서소영
+    inherits_from: [common]
+    rule_root_ids: ["d09c9d6b-7883-4154-8d74-9db3e92a5669"]
+    pinned_skill_root_ids: ["624e2f7a-6feb-4fa0-a4a4-0c5dc54a6831"]
+    extended_skill_root_ids: ["aafb0852-14fc-4b6a-ad37-0d5a31d15c33"]
+
+presentation_scenarios:
+  - id: digest-post
+    title: 다이제스트 포스트
+    profile_id: seosoyoung
+    steps:
+      - id: boot
+        headline: 1. 필수 지침만 적재
+        caption: 전체 스킬을 다 올리지 않고, 서소영 프로필의 필수 지침과 가벼운 인덱스만 먼저 주입합니다.
+        slugs: []
+      - id: search
+        headline: 2. 스킬 검색
+        caption: 다이제스트 포스트 요청이 들어오면 가벼운 인덱스에서 딱 맞는 스킬을 찾습니다.
+        slugs: [find-skill, digest-post]
+      - id: dynamic_load
+        headline: 3. 핵심 스킬 동적 링크
+        caption: 선택된 다이제스트 포스트 스킬 본문이 그제야 컨텍스트에 동적 연결됩니다.
+        slugs: [find-skill, digest-post, atom-reference-digest, blog-taxonomy]
+      - id: chain_expand
+        headline: 4. 연관 스킬과 게이트 점등
+        caption: 이미지, 문체, 문장 검수, X 발행 스킬이 체인으로 켜지며 작업이 완성됩니다.
+        slugs: [find-skill, digest-post, atom-reference-digest, blog-taxonomy, blog-images, sentence-gate, x-article-post, x-caption-voice, tweet-gate]
+  - id: seosoyoung-shorts
+    title: 숏츠 만들기
+    profile_id: seosoyoung
+    steps:
+      - id: boot
+        headline: 1. 가벼운 시작
+        caption: 수백 개 스킬 본문은 잠든 채, 프로필 필수 지침만 켠 상태로 대기합니다.
+        slugs: []
+      - id: search
+        headline: 2. 숏츠 스킬 탐색
+        caption: 숏츠 제작 요청에 오케스트레이터 스킬을 인덱스에서 찾아 동적 링크합니다.
+        slugs: [find-skill, seosoyoung-shorts]
+      - id: dynamic_load
+        headline: 3. 대본과 편집 체인 전개
+        caption: 대본, 제목, 편집 스킬이 단계별로 연결되며 제작 파이프라인이 열립니다.
+        slugs: [find-skill, seosoyoung-shorts, shorts-script, shorts-title, shorts-edit]
+      - id: chain_expand
+        headline: 4. 영상 생성과 카탈로그 합류
+        caption: 카메라 구도, 톤 정본, 영상 생성 스킬이 합류해 숏츠 한 편을 완성합니다.
+        slugs: [find-skill, seosoyoung-shorts, shorts-script, shorts-title, shorts-edit, camera-framing, ai-tone-canon, seedance-video-gen, video-oss-tools, sentence-gate]
