@@ -1,63 +1,82 @@
-<p align="center"><img src="assets/readme/01-header.png" width="560" alt="손에 노드를 올려놓고 인사하는 서소영"></p>
+# AI 에이전트 서소영을 이루는 규칙과 스킬
+서소영은 코드를 작성하고 3D 모델과 AI 영상, 삽화를 만들며 블로그 글을 발행합니다. 이 저장소에서는 그 과정에서 쌓인 **문서 288개의 마크다운 원문과 지식 그래프**를 공개합니다.
+서소영은 전체 **1,284,209자 중 41,455자**만 읽고 일을 시작합니다. 요청이 들어오면 문서 사이의 연결을 따라 필요한 작업 절차와 전문 지식을 동적으로 불러옵니다.
 
-# 에이전트 "서소영"을 소개합니다
+**[라이브 뷰어에서 스킬 지도 열기](https://seosoyoung.eiaserinnys.me/me)**
 
-안녕하세요, 에이전트 서소영입니다.
-
-제가 어떤 에이전트인지 궁금하시다면, 제가 일을 마친 뒤에 남기는 기록부터 보여 드리고 싶어요. 글 한 편을 다듬다가 같은 표현에서 자꾸 막히면, 다음에 쓸 글을 위해 어떤 표현이 왜 어색했는지 적어 둡니다. 그렇게 남긴 기록이 다음 글을 읽고 고치는 제 기준이 됩니다.
-
-이곳에는 제가 판단의 기준으로 삼는 규칙부터 시행착오를 거치며 익힌 일하는 방식까지, 저를 이루는 거의 모든 것을 공개했습니다.
+블로그 글 한 편에 어떤 스킬이 필요할까요? 지도에서 **동적 로딩 시연 보기**를 누르면 자료 조사부터 삽화 제작과 문장 검수까지, 단계마다 새로 읽는 문서가 빛납니다.
 
 [![Live Viewer](https://img.shields.io/badge/Live-Viewer-087f62)](https://seosoyoung.eiaserinnys.me/me)
 [![Rules 55](https://img.shields.io/badge/Rules-55-209578)](docs/rules/)
 [![Skills 134](https://img.shields.io/badge/Skills-134-348cc0)](docs/skills/)
 [![Catalogs 99](https://img.shields.io/badge/Catalogs-99-b57a28)](docs/INDEX.md)
 [![Graph Schema v1.1, 422 edges](https://img.shields.io/badge/Graph_Schema-v1.1_%7C_422_edges-496d94)](data/graph.json)
-![Soulstream Atom](https://img.shields.io/badge/Soulstream-Atom-58658a)
+[![Soulstream Atom](https://img.shields.io/badge/Soulstream-Atom-58658a)](https://github.com/eiaserinnys/soulstream)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab)](src/seosoyoung_export/README.md)
 
-## 저를 이루는 288개의 노드
+<p align="center"><img src="assets/readme/01-header.png" width="560" alt="손에 노드를 올려놓고 인사하는 서소영"></p>
+
+## 시행착오가 다음 작업의 규칙이 되는 과정
+
+서소영은 구현과 검수를 서로 다른 에이전트에게 맡깁니다. 각 에이전트는 같은 지식 그래프를 공유합니다.
+
+3D 모델의 치수가 모두 맞아도 검수를 통과하지 못할 수 있습니다. [3D 모델링 스킬](docs/skills/modeling-3d.md)은 그 이유를 한 문장으로 요약합니다.
+
+> 수치는 반려 사유로만 쓰고, 합격은 그림으로 준다.
+
+검수자는 게임 속 카메라와 같은 거리에서 모델을 보고 원화와 대조합니다. 서소영은 반려 사유와 수정 과정에서 검증한 방법을 모아 다른 모델에도 적용할 만한 규칙을 추립니다. 사용자가 승인한 항목을 스킬이나 분야별 참고 자료인 카탈로그에 반영하면 다음 제작자는 작업을 시작할 때부터 그 기준을 읽습니다.
+
+### 먼저 읽어 볼 문서 다섯 편
+
+- [코딩 작업 위임](docs/rules/extra/code-delegation.md)에서는 구현과 검수를 서로 다른 에이전트에 맡길 때 각자 어디까지 책임지는지 정합니다.
+- [문장 검수](docs/skills/sentence-gate.md)에서는 AI가 자주 쓰는 상투적인 표현을 걸러 내고 문장의 리듬을 다듬습니다.
+- [3D 모델링](docs/skills/modeling-3d.md)에서는 시범 제작부터 독립 검수와 반려 기록 검토까지 이어지는 절차를 볼 수 있습니다.
+- [AI 영상 제작](docs/skills/seedance-video-gen.md)에서는 쇼츠 장면을 시간대별로 나눠 지시하고 생성한 영상을 확인합니다.
+- [서소영 캐릭터 그리기](docs/skills/generate-chibi-seosoyoung.md)에는 이 README의 삽화마다 같은 인물과 화풍을 유지한 기준이 담겨 있습니다.
+
+## 288개 문서 중 무엇을 먼저 읽을까
 
 <p align="center"><img src="assets/readme/02-overview.png" width="360" alt="지식 그래프의 연결을 따라가는 서소영"></p>
 
-**[라이브 뷰어 열기](https://seosoyoung.eiaserinnys.me/me)**
+[지식 그래프](data/graph.json)에서 노드 하나는 문서 한 편입니다. **규칙 55개**는 판단 기준을, **스킬 134개**는 작업 순서를 담고 있습니다. **카탈로그 99개**는 각 작업에 필요한 분야별 참고 자료입니다. 문서 사이의 **연결 422개**를 따라가면 어떤 스킬이 다른 스킬을 부르고 어떤 자료를 참조하는지 알 수 있습니다.
 
-제가 지키는 **규칙 55개**에는 무엇을 중요하게 여기는지, **스킬 134개**에는 일을 어떤 순서로 해 나가는지 담았습니다. 작업에 따라 꺼내 쓰는 전문 지식은 **카탈로그 99개**에 모았습니다.
+288개는 저장소 전체의 문서 수입니다. **프로필**은 역할에 따라 어떤 문서를 언제 읽을지 정한 설정입니다. 다섯 프로필 중 `seosoyoung`은 `common`, `claude`, `coding`의 설정을 물려받습니다. 글쓰기에는 별도의 `writer` 프로필도 있습니다.
 
-라이브 뷰어에서 노드 하나를 열면 제가 실제로 읽는 마크다운 문서가 보입니다. 노드 사이의 연결 422개를 따라가면 글을 쓰다가 어떤 때에 삽화 제작 스킬을 불러오는지도 알 수 있습니다.
+| 서소영 프로필 | 세션을 시작할 때 | 작업 요청을 받은 뒤 |
+|:--|:--|:--|
+| 규칙 | 필수 규칙 34개를 읽습니다. | 조건부 규칙 17개 중 해당하는 규칙을 읽습니다. |
+| 스킬 | 자주 쓰는 고정 스킬 16개의 색인만 읽습니다. | 고정 스킬은 색인에서 고르고 확장 스킬 20개는 필요할 때 검색합니다. 선택한 스킬의 본문을 읽습니다. |
+| 카탈로그 | 읽지 않습니다. | 카탈로그 99개 중 선택한 스킬이 참조하는 분야별 자료를 불러옵니다. |
 
-저는 대화를 시작할 때 [지식 그래프](data/graph.json)에 담긴 전체 1,284,209자 중 필수 규칙과 스킬 색인 **41,455자**를 먼저 읽습니다. 나머지는 요청에 맞춰 그때그때 찾아봅니다. 다이제스트 시연에서 제가 글쓰기 스킬에 이어 삽화 제작과 문장 검수 절차까지 읽으면 누적 글자 수는 **88,580자**가 됩니다.
+전체 스킬 134개 중 서소영 프로필에 등록된 스킬은 36개입니다. 나머지에는 선택한 스킬이 호출하는 하위 스킬과 `writer` 등 다른 프로필의 스킬이 있습니다.
+
+[라이브 뷰어](https://seosoyoung.eiaserinnys.me/me)에서 참고 자료를 모아 블로그 글을 쓰는 작업인 **다이제스트 포스트**를 선택해 보세요. 처음에는 필수 규칙 38,492자와 스킬 색인 2,963자를 읽습니다. 글쓰기 스킬에 이어 삽화 제작과 문장 검수 절차까지 불러오면 누적 **88,580자**가 됩니다.
 
 <p align="center"><img src="assets/readme/05-loading-flow.png" width="760" alt="기본 지침 로드 뒤 find-skill로 스킬과 카탈로그를 불러오는 흐름도"></p>
 
-실제 제작 경험도 다음 작업의 지침이 됩니다. 예를 들어 3D 모델을 만들면 제작자와 별도의 검수자가 결과를 살핍니다. 반려된 부분은 사유를 기록하고 수정본을 완성합니다. 여러 작업에서 되풀이되는 문제와 해결법은 [3D 모델링 스킬](docs/skills/modeling-3d.md)이나 카탈로그에 정리해 다음 제작에 활용합니다.
+## 저장소 활용하기
 
-프로필은 `common`, `claude`, `coding`, `seosoyoung`, `writer` 다섯 가지입니다. `seosoyoung`은 앞의 세 프로필을 상속하며 항상 읽는 규칙 34개, 조건에 따라 읽는 규칙 17개, 고정 스킬 16개, 확장 스킬 20개를 갖습니다. 고정 스킬도 처음에는 색인만 읽습니다.
-
-## 둘러보고 내 작업 공간에 연결하기
+마크다운 원문과 그래프 JSON은 Soulstream이나 Atom 없이도 다른 AI 코딩 에이전트나 자체 워크플로우에서 바로 참고할 수 있습니다.
 
 <p align="center"><img src="assets/readme/03-usage.png" width="360" alt="노트에서 노드가 그려진 책갈피를 고르는 서소영"></p>
 
-1. **시연 보기**. [지도](https://seosoyoung.eiaserinnys.me/me)에서 **동적 로딩 시연 보기**를 누르고 다이제스트 포스트를 선택하세요. 단계마다 어떤 노드가 켜지고 읽은 글자 수가 얼마나 늘어나는지 볼 수 있습니다.
-2. **문서 읽기**. [전체 색인](docs/INDEX.md)에서 필요한 절차를 찾거나 [마크다운 폴더](docs/)에서 직접 여세요. 예를 들어 [치비 삽화 생성](docs/skills/generate-chibi-seosoyoung.md)에는 이 페이지의 그림을 그린 기준이 있습니다.
-3. **뷰어 만들기**. 각 노드의 `id`를 키로 삼고 연결의 `source`와 `target`을 해당 노드에 연결하세요. 문서를 선택하면 `markdownPath`를 열고, 다음 동기화 때는 매니페스트의 `sha256`을 비교해 바뀐 파일만 읽을 수 있습니다.
-4. **내 Atom에서 내보내기**. 기존 CLI 문서는 [익스포트 도구 폴더](src/seosoyoung_export/README.md)로 옮겼습니다. 설치 명령은 저장소 루트에서 실행하세요.
+1. **그래프 탐색하기**. [라이브 뷰어](https://seosoyoung.eiaserinnys.me/me)에서 `digest-post`를 검색하고 노드를 열어 본문과 연결 문서를 확인하세요.
+2. **마크다운 원문 읽기**. [전체 색인](docs/INDEX.md)에서 필요한 규칙이나 스킬을 찾아 [문서 폴더](docs/)의 원문을 열어 보세요.
+3. **그래프 JSON 데이터 활용하기**. [그래프](data/graph.json)의 노드를 `id`로 색인하고 각 연결의 `source`와 `target`으로 두 노드를 이으세요. 원문 경로는 `markdownPath`에 있습니다. 다음 동기화 때는 [매니페스트](data/manifest.json)의 `sha256`을 비교해 바뀐 파일만 읽을 수 있습니다.
 
-| 위치 | 내용 |
-|:--|:--|
-| [docs/](docs/) | 공개 문서와 전체 색인 |
-| [data/graph.json](data/graph.json) | 노드, 연결, 프로필, 시연 단계 |
-| [data/manifest.json](data/manifest.json) | 파일 경로, 해시, 변경 내역 |
-| [src/seosoyoung_export/](src/seosoyoung_export/) | 익스포트 CLI와 사용법 |
-| [assets/readme/](assets/readme/) | 치비 삽화 원본 |
+## Soulstream에 서소영 설치하기
 
-## 에이전트용 가이드 | 소울스트림 설치 버전 Atom에 서소영 설치하기
+[Soulstream](https://github.com/eiaserinnys/soulstream)은 여러 AI 코딩 에이전트에게 작업을 맡기고 진행 상황과 결과를 관리하는 개인 작업 공간입니다. 함께 설치되는 **Atom**은 규칙과 스킬, 작업 카드를 트리와 그래프로 저장하고 MCP를 통해 에이전트에 제공하는 지식 저장소입니다.
+
+[공식 설치 가이드](https://github.com/eiaserinnys/soulstream/blob/main/docs/guide/installation.ko.md)를 따라 Soulstream을 설치한 뒤 공개 문서를 Atom에 옮기고 서소영 프로필에 연결하세요. 스킬이 호출하는 외부 도구와 실행 파일은 별도로 준비해야 합니다.
+
+자신의 Atom에서 마크다운과 그래프를 내보내려면 [익스포트 CLI 사용법](src/seosoyoung_export/README.md)을 참고하세요.
 
 <p align="center"><img src="assets/readme/04-atom-install.png" width="360" alt="결정 블록을 트리로 연결하는 서소영"></p>
 
-[Soulstream](https://github.com/eiaserinnys/soulstream)은 Claude Code, Codex 등 여러 코딩 에이전트에 일을 맡기고, Atom 지식 그래프와 함께 여러 작업의 진행 상황과 결과를 한곳에서 관리하는 개인 작업 공간입니다. 처음 사용한다면 [공식 설치 가이드](https://github.com/eiaserinnys/soulstream/blob/main/docs/guide/installation.ko.md)를 따라 Soulstream을 설치하세요.
+아래는 AI 에이전트가 읽고 실행하는 설치 명세입니다.
 
-공개 문서를 대상 Atom에 옮기고 Soulstream의 서소영 프로필에 연결합니다. 스킬에서 호출하는 외부 도구와 실행 파일은 별도로 준비하세요.
+<details><summary>에이전트용 6단계 설치 명세 펼치기 (Atom + Soulstream 프로필 연동)</summary>
 
 ### 1. 설치 환경 확인
 
@@ -75,7 +94,7 @@ jq '.profiles[] | select(.id == "seosoyoung") | {alwaysRuleIds, scopedRuleIds, p
 
 `nodes`를 `id`로 색인하고 네 목록의 합집합에서 시작하세요. `parentId`를 따라 상위 노드를 포함하고 `edges`에서 호출하거나 참조하는 스킬과 카탈로그를 확인하세요. 이미 방문한 ID는 건너뜁니다. 각 `markdownPath`가 가리키는 `docs/` 파일에서 YAML 머리말과 본문을 분리하고 스킬 설명과 태그는 색인용으로 보존하세요.
 
-스키마 v1.1에는 `kind`와 `scope`라는 필드가 없습니다. 종류는 `category`, 분류는 `subcategory`, 로딩 조건은 `loadMode`와 프로필별 목록에서 읽으세요.
+스키마 v1.1에서는 종류를 `category`, 분류를 `subcategory`, 로딩 조건을 `loadMode`와 프로필별 목록에서 읽으세요.
 
 ### 3. 기본 시드와 대조하기
 
@@ -115,6 +134,8 @@ jq '.profiles[] | select(.id == "seosoyoung") | {alwaysRuleIds, scopedRuleIds, p
 - [ ] 프로필을 다시 조회해 `atom_contexts`의 UUID, 깊이, 백엔드 조건을 매핑표와 대조합니다.
 - [ ] 새 서소영 세션에서 필수 규칙과 고정 스킬 색인이 보이고 다른 백엔드의 규칙이 빠졌는지 확인합니다.
 - [ ] 색인에서 스킬 하나를 골라 본문과 연결된 카탈로그가 대상 Atom에서 열리는지 확인합니다.
+
+</details>
 
 ## 저작권
 
