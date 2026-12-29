@@ -1,0 +1,12 @@
+repo: {owner: eiaserinnys, name: seosoyoung, branch: main}
+exclude_tags: [no-export]
+roots:
+  - {"node_id":"8e88bd92-b9b1-47f4-b630-623529b9b741","category":"rule","subcategory":"common","mode":"rules","output_dir":"docs/rules/common"}
+  - {"node_id":"1abb269a-225a-480d-b818-bca91e706894","category":"rule","subcategory":"scoped","mode":"rules","output_dir":"docs/rules/scoped"}
+  - {"node_id":"cd7defd5-6a5c-4b5a-8501-c3816588caa3","category":"rule","subcategory":"extra","mode":"rules","output_dir":"docs/rules/extra"}
+  - {"node_id":"73fa7cb9-238f-4129-8455-2a8963e14bd6","category":"rule","subcategory":"claude","mode":"rules","output_dir":"docs/rules/claude"}
+  - {"node_id":"0400eb6c-b649-4535-bc61-5c379cf5fe01","category":"rule","subcategory":"coding","mode":"rules","output_dir":"docs/rules/coding"}
+  - {"node_id":"763da985-cc46-4104-a5fe-601f3c8e4f0c","category":"rule","subcategory":"seosoyoung","mode":"rules","output_dir":"docs/rules/seosoyoung"}
+  - {"node_id":"d09c9d6b-7883-4154-8d74-9db3e92a5669","category":"rule","subcategory":"writer","mode":"rules","output_dir":"docs/rules/writer"}
+  - {"node_id":"9542295f-6f69-4e7f-95cd-7ce0fbe3512b","category":"skill","subcategory":"common","mode":"skills","output_dir":"docs/skills"}
+  - {"node_id":"a715cf8f-dfa8-4300-b922-5ca231cac6ca","category":"catalog","subcategory":"common","mode":"catalogs","output_dir":"docs/catalogs"}
