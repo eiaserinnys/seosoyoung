@@ -17,7 +17,7 @@ RULES = {
     "secret": r"(?:gh[po]_|github_pat_|sk-(?:ant-)?|xox[baprs]-)[\w-]{10,}|AKIA[A-Z0-9]{16}|AIza[\w-]{35}|eyJ[\w-]+\.[\w-]+\.[\w-]+|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?i:Bearer)\s+[a-zA-Z0-9._~+/=-]{10,}",
     "email": r"(?<![\w.+-])[\w.+-]+@(?!example\.(?:org|net|com)\b)[\w.-]+\.[a-zA-Z]{2,}",
     "phone": r"(?<!\d)(?:0|\+82[- ]?)1[016789][- ]?\d{3,4}[- ]?\d{4}(?!\d)",
-    "ip": r"\b(?!127\.)(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b",
+    "ip": r"\b(?!127\.|0\.0\.0\.0\b)(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b",
     "path": r"(?:/(?:home|Users)/|[A-Za-z]:\\Users\\)[^/\\\s]+[/\\]",
     "slack": r"\b[UWCTGD][A-Z0-9]{8,12}\b",
 }
@@ -58,12 +58,21 @@ def scan(text, blocklist=None):
     ]
 
 
-def jev(chunk):
+def jev(chunk, item):
     questions = {k: dict(type="noul", instructions=v) for k, v in QUESTIONS.items()}
     questions["score"] = dict(
         type="score", instructions="공개 시 정보 노출 위험을 평가하라", criteria=LEVELS
     )
-    payload = dict(model="jev-latest", state=chunk, questions=questions)
+    payload = dict(
+        model="jev-latest",
+        state=dict(
+            title=item["title"],
+            category=item["category"],
+            path=item["path"],
+            content=chunk,
+        ),
+        questions=questions,
+    )
     req = urllib.request.Request(
         os.environ.get("TYPESAFE_API_URL", "https://api.typesafe.ai/v1/systemone"),
         json.dumps(payload, ensure_ascii=False).encode(),
@@ -109,8 +118,8 @@ def screen(a):
         if not a.skip_jev:
             text = re.sub(RULES["secret"], "***", text)
             chunks = []
-            for start in range(0, len(text), 19600):
-                chunks.append(jev(text[start : start + 20000]))
+            for start in range(0, max(1, len(text)), 19600):
+                chunks.append(jev(text[start : start + 20000], item))
                 if start + 20000 >= len(text):
                     break
             scores = {k: max(c[k] for c in chunks) for k in chunks[0]}
@@ -165,13 +174,23 @@ def screen(a):
         "|:-|:-|",
     ]
     lines.extend(f"|{k}|{v}|" for k, v in sorted(distribution.items()))
-    for label, keys in [("판정 대상", [r["nodeId"] for r in flagged]), ("전체", items)]:
-        lines.extend(["## " + label, "|문서|ID|점수|상태|", "|:-|:-|:-|:-|"])
-        for i in keys:
-            m = items[i]
-            lines.append(
-                f"|{m['path']}|{i}|{m['lastScreeningScore']}|{m['reviewStatus']}|"
-            )
+    lines.extend(
+        [
+            "## 판정 대상",
+            "|문서|ID|점수|개인 정보|회사 및 기밀|내부 인프라 및 비밀|정규식 적중|",
+            "|:-|:-|:-|:-|:-|:-|:-|",
+        ]
+    )
+    for r in sorted(flagged, key=lambda row: row["score_10"] or 0, reverse=True):
+        counts = Counter(h["category"] for h in r["hits"])
+        summary = ", ".join(f"{k} {v}건" for k, v in counts.items()) or "없음"
+        probabilities = "|".join(str(r.get(k, "미채점")) for k in QUESTIONS)
+        lines.append(
+            f"|{r['path']}|{r['nodeId']}|{r['score_10']}|{probabilities}|{summary}|"
+        )
+    lines.extend(["## 전체", "|문서|ID|점수|상태|", "|:-|:-|:-|:-|"])
+    for i, m in items.items():
+        lines.append(f"|{m['path']}|{i}|{m['lastScreeningScore']}|{m['reviewStatus']}|")
     (report / "screening-report.md").write_text("\n".join(lines) + "\n")
 
 

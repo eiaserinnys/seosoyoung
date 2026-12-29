@@ -35,3 +35,38 @@ call: demo
         e["type"]
         for e in json.loads((tmp_path / "data/graph.json").read_text())["edges"]
     } == {"reference", "skill_call"}
+
+
+def test_only_private_references_removed(run, tmp_path):
+    plain = "SKILL.md dialogue 2026 개요"
+    run(
+        node(
+            2,
+            "공개",
+            f"""{plain}
+「개요」(node:{uid(4)}) [내부](https://example.org/#{uid(5)})
+load_skill(name="dialogue") call: dialogue pick: dialogue include: dialogue catalog: dialogue""",
+        ),
+        node(
+            3,
+            "dialogue",
+            tags=["no-export"],
+            children=[node(4, "개요"), node(5, "2026"), node(6, "SKILL.md")],
+        ),
+    )
+    assert (tmp_path / "docs/skills/공개.md").read_text().split("---\n")[
+        -1
+    ].strip() == plain
+
+
+def test_overview_and_duplicates(run, tmp_path):
+    overview = "## 시작\n\n* 예시: [문서](sample)"
+    folder = node(
+        2, "묶음", overview, children=[node(3, "같은 글"), node(4, "같은-글")]
+    )
+    folder["card_type"] = "structure"
+    run(folder)
+    base = tmp_path / "docs/skills/묶음"
+    assert overview in (base / "index.md").read_text()
+    assert (base / "같은-글.md").exists()
+    assert (base / f"같은-글-{uid(4)[:8]}.md").exists()

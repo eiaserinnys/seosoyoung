@@ -6,3 +6,10 @@ dependencies = ["PyYAML>=6.0"]
 
 [project.scripts]
 seosoyoung-export = "seosoyoung_export.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

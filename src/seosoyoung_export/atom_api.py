@@ -20,7 +20,7 @@ class AtomNode:
     children: list = field(default_factory=list)
 
 
-def normalize(data):
+def normalize(data, fetch_children=None):
     nodes = {}
 
     def add(row, parent=None):
@@ -40,6 +40,10 @@ def normalize(data):
             c.get("version"),
             c.get("updated_at"),
         )
+        if fetch_children and "children" not in row:
+            nodes[key].children = fetch_children(key)
+            for child in nodes[key].children:
+                child.parent_node_id = key
         for child in row.get("children") or []:
             add(child, key)
 
@@ -52,7 +56,8 @@ def normalize(data):
                     data[k]
                     for k in ("tree", "nodes", "roots", "children", "data")
                     if k in data
-                )
+                ),
+                fetch_children,
             )
     else:
         for row in data:
@@ -97,10 +102,10 @@ class AtomClient:
             return json.loads(response.read() or b"null")
 
     def fetch_tree(self):
-        return normalize(self.request("tree"))
+        return normalize(self.request("tree"), self.fetch_children)
 
     def fetch_children(self, node_id):
-        return normalize(self.request(f"tree/{node_id}/children"))
+        return normalize(self.request(f"tree/{node_id}/children"), self.fetch_children)
 
     def update_card_tags(self, card_id, tags, expected_version):
         return self.request(

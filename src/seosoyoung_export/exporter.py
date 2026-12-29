@@ -44,6 +44,7 @@ def export(tree, cfg, out, prev, reports):
             excluded.add(n)
     docs = []
     aliases = {}
+    siblings = set()
     paths = {"docs/INDEX.md"}
 
     def visit(n, r, folder, parent, trail, root=False):
@@ -62,9 +63,13 @@ def export(tree, cfg, out, prev, reports):
         meta = {}
         merged = None
         if grouped:
-            meta = yaml.safe_load(body) or {}
-            if not isinstance(meta, dict):
-                meta = {}
+            try:
+                parsed = yaml.safe_load(body)
+            except yaml.YAMLError:
+                parsed = None
+            if isinstance(parsed, dict):
+                meta = parsed
+                body = ""
             if (
                 len(children) == 1
                 and children[0].card_type == "knowledge"
@@ -79,8 +84,12 @@ def export(tree, cfg, out, prev, reports):
                 body = merged.content
                 refs.extend(merged.references)
                 structure = False
-            else:
-                body = ""
+        if not root:
+            if (folder, name) in siblings or (
+                not structure and (folder / (name + ".md")).as_posix() in paths
+            ):
+                name = f"{name}-{n.node_id[:8]}"
+            siblings.add((folder, name))
         if not root and structure:
             folder = folder / name
         if not structure or grouped or body.strip():

@@ -28,7 +28,7 @@ def verify_no_excluded_leaks(text, excluded_ids):
 
 UUID = r"[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}"
 REF = re.compile(
-    r"""(?:「[^」\n]+」\s*)?(?P<paren>\()?(?:(?:mcp__atom__)?compile_subtree\(\s*(?:node_id\s*=\s*)?["']?|https?://[^/\s]+/#|node:|card:)?(?P<id>"""
+    r"""(?:「[^」\n]+」\s*)?(?:\[[^\]\n]*\](?=\(https?://[^/\s]+/#))?(?P<paren>\()?(?:(?:mcp__atom__)?compile_subtree\(\s*(?:node_id\s*=\s*)?["']?|https?://[^/\s]+/#|node:|card:)?(?P<id>"""
     + UUID
     + r""")"""
 )
@@ -45,16 +45,6 @@ class Sanitizer:
         self.names = {
             d.slug: d for d in aliases.values() if d.meta["category"] != "rule"
         }
-        private = (
-            excluded.names
-            - {n for d in aliases.values() for n in (d.slug, d.node.title)}
-            - {""}
-        )
-        self.private = (
-            re.compile("|".join(map(re.escape, sorted(private, key=len, reverse=True))))
-            if private
-            else None
-        )
         self.edges = set()
         self.log = []
 
@@ -98,12 +88,4 @@ class Sanitizer:
             text,
         )
         text = re.sub(REF.pattern + r"(?(paren)\)|)", replace, text)
-        text = CALL.sub(call, text)
-        if self.private:
-
-            def remove(m):
-                self.log.append([d.id, m[0]])
-                return ""
-
-            text = self.private.sub(remove, text)
-        return text
+        return CALL.sub(call, text)

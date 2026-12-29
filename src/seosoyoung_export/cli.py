@@ -74,7 +74,10 @@ def main(argv=None):
             client = None
             if not a.snapshot or (a.cmd == "mark" and not a.dry_run):
                 client = AtomClient(
-                    a.atom_url or os.environ["ATOM_API_URL"], os.environ["ATOM_API_KEY"]
+                    a.atom_url
+                    or os.environ.get("ATOM_SERVER_URL")
+                    or os.environ["ATOM_API_URL"],
+                    os.environ["ATOM_API_KEY"],
                 )
             tree = load_snapshot(a.snapshot) if a.snapshot else client.fetch_tree()
             if a.cmd == "mark":

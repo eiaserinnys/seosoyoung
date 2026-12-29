@@ -8,7 +8,7 @@ Atom의 규칙, 스킬, 카탈로그를 읽어 공개용 마크다운과 지식 
 python3 -m pip install .
 ```
 
-라이브 조회에는 ATOM_API_URL과 ATOM_API_KEY가 필요합니다. 주소는 --atom-url로도 지정할 수 있습니다. 스냅샷은 중첩 JSON 트리, 노드 배열 또는 parent_node_id로 연결한 JSONL 파일입니다. 비공개 참조까지 판별하려면 전체 트리를 사용하세요.
+라이브 조회에는 ATOM_API_KEY가 필요합니다. 서버 주소는 --atom-url, ATOM_SERVER_URL, ATOM_API_URL 순으로 읽습니다. 자식 목록이 빠진 노드는 하위 목록을 재귀 조회합니다. 스냅샷은 중첩 JSON 트리, 노드 배열 또는 parent_node_id로 연결한 JSONL 파일입니다. 비공개 참조까지 판별하려면 전체 트리를 사용하세요.
 
 ## 제외 표시
 
