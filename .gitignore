@@ -1,0 +1,9 @@
+.local/
+staging/
+config/blocklist.local.yaml
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+dist/
+*.egg-info/
