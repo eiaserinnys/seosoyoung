@@ -1,73 +1,109 @@
-# seosoyoung
+<p align="center"><img src="assets/readme/01-header.png" width="560" alt="보석을 들고 인사하는 서소영"></p>
 
-Atom의 규칙, 스킬, 카탈로그를 읽어 공개용 마크다운과 지식 그래프를 만듭니다. Python 3.11 이상과 PyYAML 6 이상을 사용합니다.
+# 서소영의 스킬 지도
 
-## 준비
+에이전트 서소영이 요청을 받으면 어떤 지침을 읽고 어떤 스킬을 불러오는지 보석 지도로 따라가 보세요.
+
+[![Live 3D Viewer](https://img.shields.io/badge/Live-3D_Viewer-087f62)](https://seosoyoung.eiaserinnys.me/me)
+[![Rules 55](https://img.shields.io/badge/Rules-55-209578)](docs/rules/)
+[![Skills 134](https://img.shields.io/badge/Skills-134-348cc0)](docs/skills/)
+[![Catalogs 99](https://img.shields.io/badge/Catalogs-99-b57a28)](docs/INDEX.md)
+[![Graph Schema v1.1, 422 edges](https://img.shields.io/badge/Graph_Schema-v1.1_%7C_422_edges-496d94)](data/graph.json)
+![Soulstream Atom](https://img.shields.io/badge/Soulstream-Atom-58658a)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab)](src/seosoyoung_export/README.md)
+
+## 보석 하나에 문서 하나
+
+<p align="center"><img src="assets/readme/02-overview.png" width="360" alt="보석 별자리를 따라가는 서소영"></p>
+
+**[라이브 3D 보석 스킬 뷰어 열기](https://seosoyoung.eiaserinnys.me/me)**
+
+실제 운영 중인 서소영의 지침을 정적 마크다운과 지식 그래프로 공개합니다. 보석 288개는 판단 기준을 담은 규칙 55개, 작업 절차를 담은 스킬 134개, 상황에 맞는 자료를 고르는 카탈로그 99개입니다. 보석 사이의 선 422개는 문서 간 관계를 보여 줍니다.
+
+세션을 시작할 때는 필수 규칙과 짧은 색인만 읽습니다. 예를 들어 다이제스트 글을 요청하면 그때 글쓰기 스킬을 열고, 삽화가 필요해지면 그림을 그리는 절차까지 불러옵니다. [그래프](data/graph.json)의 `seosoyoung` 프로필은 전체 1,284,209자 중 41,455자로 시작합니다. 다이제스트 시연에서 연관 스킬까지 읽어도 88,580자입니다. 전체 문서를 한꺼번에 읽을 때보다 **컨텍스트를 약 93~97% 절감**합니다. 공개 문서의 글자 수로 계산한 시연 값입니다.
+
+프로필은 `common`, `claude`, `coding`, `seosoyoung`, `writer` 다섯 가지입니다. `seosoyoung`은 앞의 세 프로필을 상속하며 항상 읽는 규칙 34개, 조건에 따라 읽는 규칙 17개, 고정 스킬 16개, 확장 스킬 20개를 갖습니다. 고정 스킬도 처음에는 색인만 읽습니다.
+
+## 지도를 탐색하고 내 도구에 연결하기
+
+<p align="center"><img src="assets/readme/03-usage.png" width="360" alt="노트에서 보석 책갈피를 고르는 서소영"></p>
+
+1. **시연 보기**. [지도](https://seosoyoung.eiaserinnys.me/me)에서 **동적 로딩 시연 보기**를 누르고 다이제스트 포스트를 선택하세요. 단계마다 어떤 보석이 켜지고 읽은 글자 수가 얼마나 늘어나는지 볼 수 있습니다.
+2. **문서 읽기**. [전체 색인](docs/INDEX.md)에서 필요한 절차를 찾거나 [마크다운 폴더](docs/)에서 직접 여세요. 예를 들어 [치비 삽화 생성](docs/skills/generate-chibi-seosoyoung.md)에는 이 페이지의 그림을 그린 기준이 있습니다.
+3. **뷰어 만들기**. 각 노드의 `id`를 키로 삼고 연결의 `source`와 `target`을 해당 노드에 연결하세요. 문서를 선택하면 `markdownPath`를 열고, 다음 동기화 때는 매니페스트의 `sha256`을 비교해 바뀐 파일만 읽을 수 있습니다.
+4. **내 Atom에서 내보내기**. 기존 CLI 문서는 [익스포트 도구 폴더](src/seosoyoung_export/README.md)로 옮겼습니다. 설치 명령은 저장소 루트에서 실행하세요.
+
+| 위치 | 내용 |
+|:--|:--|
+| [docs/](docs/) | 공개 문서와 전체 색인 |
+| [data/graph.json](data/graph.json) | 노드, 연결, 프로필, 시연 단계 |
+| [data/manifest.json](data/manifest.json) | 파일 경로, 해시, 변경 내역 |
+| [src/seosoyoung_export/](src/seosoyoung_export/) | 익스포트 CLI와 사용법 |
+| [assets/readme/](assets/readme/) | 치비 삽화 원본 |
+
+## 에이전트용 가이드 | 소울스트림 설치 버전 Atom에 서소영 설치하기
+
+<p align="center"><img src="assets/readme/04-atom-install.png" width="360" alt="결정 블록을 트리로 연결하는 서소영"></p>
+
+공개 문서를 대상 Atom에 옮기고 Soulstream의 서소영 프로필에 연결합니다. 스킬에서 호출하는 외부 도구와 실행 파일은 별도로 준비하세요.
+
+### 1. 설치 환경 확인
+
+- Atom 기본 포트는 `:4200`입니다. MCP `http://127.0.0.1:4200/mcp`에서 트리 조회 도구를 확인하세요. REST로 일괄 작업할 때는 `POST /batch`에 설치 환경의 `x-api-key` 헤더를 사용하세요.
+- Soulstream 기본 포트는 `:5200`입니다. `GET /api/agent-profiles/seosoyoung`으로 대상 프로필을 조회하고 기존 설정을 보관하세요. 프로필이 없으면 설치 환경에서 먼저 생성하세요. 쓰기 권한과 MCP `set_agent_atom_contexts`, `update_agent_profile` 또는 REST `PUT /api/agent-profiles/{id}` 지원 여부를 확인하세요.
+- 클린 설치 때 생성되는 `config/.atom-seed-map.json`을 설치 디렉터리에서 찾으세요. 파일이 없거나 UUID가 조회되지 않으면 대상 Atom에서 루트부터 조회하세요.
+
+### 2. 설치할 문서 추리기
+
+저장소 루트에서 서소영의 네 목록을 확인하세요.
 
 ```sh
-python3 -m pip install .
+jq '.profiles[] | select(.id == "seosoyoung") | {alwaysRuleIds, scopedRuleIds, pinnedSkillIds, extendedSkillIds}' data/graph.json
 ```
 
-라이브 조회에는 ATOM_API_KEY가 필요합니다. 서버 주소는 --atom-url, ATOM_SERVER_URL, ATOM_API_URL 순으로 읽습니다. 자식 목록이 빠진 노드는 하위 목록을 재귀 조회합니다. 스냅샷은 중첩 JSON 트리, 노드 배열 또는 parent_node_id로 연결한 JSONL 파일입니다. 비공개 참조까지 판별하려면 전체 트리를 사용하세요.
+`nodes`를 `id`로 색인하고 네 목록의 합집합에서 시작하세요. `parentId`를 따라 상위 노드를 포함하고 `edges`에서 호출하거나 참조하는 스킬과 카탈로그를 확인하세요. 이미 방문한 ID는 건너뜁니다. 각 `markdownPath`가 가리키는 `docs/` 파일에서 YAML 머리말과 본문을 분리하고 스킬 설명과 태그는 색인용으로 보존하세요.
 
-## 제외 표시
+스키마 v1.1에는 `kind`와 `scope`라는 필드가 없습니다. 종류는 `category`, 분류는 `subcategory`, 로딩 조건은 `loadMode`와 프로필별 목록에서 읽으세요.
 
-```sh
-seosoyoung-export mark --from-file .local/ids.txt --dry-run
+### 3. 기본 시드와 대조하기
+
+`list_children(parent_node_id)`로 에이전트 아래의 공통(rules, skills, catalogs)과 서소영(rules, skills)을 차례로 조회하세요. 시드 맵의 UUID, 상위 경로, 제목을 대조합니다. 같은 문서는 기존 UUID를 유지하고 본문 차이를 검토해 병합하세요. 현지 수정과 충돌하면 해당 항목의 덮어쓰기를 보류하세요. 일부만 설치할 때는 선택한 분류와 그 분류가 참조하는 문서만 추가하세요.
+
+### 4. 부모부터 생성하고 참조 연결하기
+
+1. `parentId`가 null이면 분류와 문서 경로로 대상 루트를 정하세요. 공통 스킬과 카탈로그는 공통 트리에 두고 서소영 전용 규칙은 서소영의 rules 아래에 둡니다.
+2. 부모의 대상 UUID가 정해진 뒤 Atom MCP 또는 `POST /batch`로 없는 자식을 생성하세요. 공개 `pub_*` ID나 원본 익스포트 UUID를 생성 ID로 지정하지 마세요. 응답을 받을 때마다 `pub_* → 대상 Atom UUID` 매핑을 설치 환경에 저장하세요. 기존 문서도 같은 표에 기록합니다.
+3. 모든 매핑을 확보한 뒤 본문의 내부 링크와 노드 참조를 다시 읽으세요. 상대 경로는 참조 문서 기준으로 해석해 `markdownPath`와 대조하고 Atom 참조에는 대상 UUID를 쓰세요. 외부 URL은 유지합니다. 대상이 빠진 내부 참조는 누락된 문서를 먼저 설치한 뒤 연결하세요.
+
+### 5. Soulstream 프로필 연결하기
+
+공유 스킬 루트 UUID를 `SKILL_CATALOG_NODE_ID`, 공유 도메인 카탈로그 루트 UUID를 `DOMAIN_CATALOG_NODE_ID`에 연결하세요. 서소영의 skills에는 고정 스킬 16개의 색인과 대상 본문 UUID를 연결하고 확장 스킬은 공통 트리에서 찾을 수 있게 두세요.
+
+아래 JSON의 꺾쇠 자리를 대상 루트 UUID로 치환하세요. 기존 항목과 같은 루트는 갱신하고 다른 설정은 보존하세요. `set_agent_atom_contexts`에 대상 프로필 ID와 병합한 배열을 전달하거나 `PUT /api/agent-profiles/seosoyoung`으로 프로필을 갱신하세요.
+
+```json
+{
+  "atom_contexts": [
+    {"node_id":"<common_rules>","depth":5,"mode":"full","titles_only":false},
+    {"node_id":"<common_rules_extra>","depth":1,"mode":"index","titles_only":false,"include_ids":true},
+    {"node_id":"<coding_rules>","depth":5,"mode":"full","titles_only":false},
+    {"node_id":"<claude_rules>","depth":5,"mode":"full","applies_when":{"backend":"claude"}},
+    {"node_id":"<codex_specific>","depth":5,"mode":"full","applies_when":{"backend":"codex"}},
+    {"node_id":"<seosoyoung_rules>","depth":5,"mode":"full","titles_only":false},
+    {"node_id":"<seosoyoung_skills>","depth":1,"mode":"full","titles_only":false}
+  ]
+}
 ```
 
-파일에는 노드 ID나 카드 ID를 공백 또는 줄바꿈으로 구분합니다. --node-ids와 --card-ids로 직접 지정할 수도 있습니다. 대상을 확인한 뒤 --dry-run을 빼면 기존 태그에 no-export를 추가합니다. 버전 충돌 시 최신 트리를 다시 확인하세요. 이미 표시한 카드는 건너뜁니다. 같은 카드의 링크와 하위 트리도 공개 대상에서 빠집니다.
+`full`은 본문까지, `index`는 필요할 때 본문을 찾을 색인까지 읽습니다. 제목만 필요하면 `mode`를 `titles`로 두고 `titles_only`를 true로 설정하세요. `applies_when.backend`는 설치 환경의 백엔드 식별자와 대조하세요.
 
-## 내보내기
+### 6. 새 세션에서 검증하기
 
-```sh
-seosoyoung-export export --config config/export.yaml --snapshot .local/tree.jsonl --out staging --report-dir reports --redaction-rules .local/redaction.yaml
-```
+- [ ] 각 루트에 `compile_subtree(node_id, depth)`를 실행해 필수 규칙 본문과 조건 규칙 색인을 확인합니다.
+- [ ] 프로필을 다시 조회해 `atom_contexts`의 UUID, 깊이, 백엔드 조건을 매핑표와 대조합니다.
+- [ ] 새 서소영 세션에서 필수 규칙과 고정 스킬 색인이 보이고 다른 백엔드의 규칙이 빠졌는지 확인합니다.
+- [ ] 색인에서 스킬 하나를 골라 본문과 연결된 카탈로그가 대상 Atom에서 열리는지 확인합니다.
 
-공개 문서, 변경 목록, 그래프는 노드 ID 앞에 `seosoyoung-pub:`를 붙여 SHA-256으로 해시하고 앞 12자리를 취한 `pub_` ID를 공유합니다. 병합된 카드와 심볼릭 링크는 같은 문서를 가리킵니다. 원본 ID 대응표와 제외 목록을 담은 reports/sanitization.json은 로컬에만 보관하세요.
+## 저작권
 
-선택 옵션 `--redaction-rules`로 로컬 YAML을 지정합니다. 문서 경로에 맞는 절과 줄을 지우고 치환을 순서대로 적용합니다. 제목과 배열을 포함한 메타데이터도 그래프 생성 전에 정제합니다. `uses`는 공개 호출 간선에만 반영합니다.
-
-```yaml
-strip_sections: [{path_glob: "*", heading_regex: "^내부 메모$"}]
-strip_lines: [{path_glob: "*", regex: "^초안"}]
-replacements: [{path_glob: "*", regex: "시안", replace: "예시", ignore_case: false}]
-drop_tags: ["^초안"]
-drop_frontmatter_keys: [sample_cues]
-```
-
-라이브 조회 시 --snapshot을 생략합니다. 다음 실행부터 --prev-manifest staging/data/manifest.json을 추가하면 직전 검토 상태를 이어받습니다. docs/INDEX.md에서 문서를 찾을 수 있습니다. data/manifest.json은 노드별 최종 문서 해시와 심사 결과를 담습니다. 삭제 목록은 reports/incremental-report.json과 같은 이름의 마크다운에서만 확인합니다.
-
-## 검사와 직접 검토
-
-```sh
-seosoyoung-export screen --export-dir staging --report-dir reports --all --skip-jev
-```
-
-먼저 로컬에서 검사합니다. config/blocklist.example.yaml을 복사해 카테고리별 문자열과 regex 항목을 작성하고 --blocklist config/blocklist.local.yaml로 지정할 수 있습니다. 최초 공개 전 전체 문서를 직접 읽고 민감한 카드는 제외한 뒤 다시 내보내세요.
-
-```sh
-seosoyoung-export screen --export-dir staging --report-dir reports --all
-```
-
-이 명령은 문서를 TypeSafe에 전송합니다. TYPESAFE_API_KEY를 설정하세요. TYPESAFE_API_URL로 요청 주소를 지정할 수 있습니다. 기본 병렬 수는 4입니다. 다음 실행에서는 --all 대신 --incremental로 추가하거나 수정한 문서만 채점합니다. 내보내기부터 같은 로컬 리포트 폴더를 사용하세요.
-
-reports/screening-report.md와 JSON에서 10점 만점에 5점 이상인 문서와 점수에 관계없이 1차 검사에 걸린 모든 문서를 확인합니다. 직접 검토한 이번 판의 승인 ID만 로컬 YAML에 기록하세요.
-
-```yaml
-approved_ids: []
-```
-
-```sh
-seosoyoung-export verify --export-dir staging --screening-report reports/screening-report.json --approvals .local/approvals.yaml
-```
-
-기존 approved_node_ids 키도 공개 ID 목록으로 읽습니다. verify에 --blocklist를 지정하면 그래프 제목, 요약, 태그도 검사하고 적중 시 승인이 있어도 차단합니다. 미채점, 미승인 판정 대상, 비밀 토큰, 원본 ID 노출, 문서 변경이나 그래프 오류가 있으면 실패합니다. 승인할 항목이 없으면 --approvals를 생략합니다. 검증 후 공개 대상은 staging 아래 docs와 data입니다. 보고서와 스냅샷은 로컬에 보관하세요.
-
-## 그래프 형식
-
-data/graph.json의 schemaVersion은 1.1입니다. generatedAt과 repo는 생성 시점과 원본 저장소를, stats와 categories는 노드와 연결 수 및 분류를 나타냅니다. nodes에는 문서 ID, 제목, 요약, 태그, 경로와 URL, 부모와 깊이, 글자 수와 연결 수가 있습니다. edges는 source와 target을 잇고 type과 label을 제공합니다. hierarchy는 계층, reference는 문서 참조, skill_call은 스킬 호출, catalog_use는 카탈로그 사용입니다.
-
-노드의 loadMode는 always, scoped, on_demand, catalog 중 하나입니다. profiles는 기본 바인딩 목록이고 frontmatterChars는 제목과 설명 길이의 합입니다. 카탈로그는 선택적으로 catalogMeta에 axis, appliesTo, sampleCues를 담습니다.
-
-최상위 profiles에는 상속을 반영한 상시 규칙, 조건부 규칙, 고정 스킬, 확장 스킬 ID 목록이 있습니다. 초기 주입량은 상시 규칙 본문과 고정 스킬 인덱스의 합입니다. presentationScenarios의 각 단계는 누적 activeNodeIds와 실제 연결인 activeEdges를 담습니다. loadedChars는 활성 본문과 아직 열지 않은 고정 스킬 인덱스의 합이며 savedRatio는 전체 공개 본문 길이(totalPublicChars) 대비 절약 비율입니다.
+서소영 캐릭터와 치비 삽화의 권리는 각 권리자에게 있습니다.
