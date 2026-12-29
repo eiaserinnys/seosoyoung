@@ -43,11 +43,11 @@ def run(tmp_path):
         )
     )
 
-    def export(*nodes, previous=False):
+    def export(*nodes, previous=False, rules=None, extra=()):
         snapshot = tmp_path / "input.json"
         snapshot.write_text(
             json.dumps(
-                [node(1, "root", children=nodes), node(99, "범위밖")],
+                [node(1, "root", children=nodes), node(99, "범위밖"), *extra],
                 ensure_ascii=False,
             )
         )
@@ -68,6 +68,7 @@ def run(tmp_path):
                     str(tmp_path),
                     "--report-dir",
                     str(tmp_path / "reports"),
+                    *(["--redaction-rules", str(rules)] if rules else []),
                     *args,
                 ]
             )

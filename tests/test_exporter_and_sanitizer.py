@@ -2,6 +2,8 @@ import json
 
 from conftest import node, uid
 
+from seosoyoung_export.sanitizer import public_id
+
 
 def test_public(run, tmp_path):
     hidden = node(4, "숨김", tags=["no-export"], children=[node(5, "비밀")])
@@ -69,4 +71,4 @@ def test_overview_and_duplicates(run, tmp_path):
     base = tmp_path / "docs/skills/묶음"
     assert overview in (base / "index.md").read_text()
     assert (base / "같은-글.md").exists()
-    assert (base / f"같은-글-{uid(4)[:8]}.md").exists()
+    assert (base / f"같은-글-{public_id(uid(4))}.md").exists()

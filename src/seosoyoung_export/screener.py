@@ -11,15 +11,19 @@ import yaml
 
 from .graph_builder import validate_graph
 from .manifest import digest, now, save
-from .sanitizer import verify_no_excluded_leaks
+from .sanitizer import verify_no_raw_ids
 
 RULES = {
     "secret": r"(?:gh[po]_|github_pat_|sk-(?:ant-)?|xox[baprs]-)[\w-]{10,}|AKIA[A-Z0-9]{16}|AIza[\w-]{35}|eyJ[\w-]+\.[\w-]+\.[\w-]+|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?i:Bearer)\s+[a-zA-Z0-9._~+/=-]{10,}",
     "email": r"(?<![\w.+-])[\w.+-]+@(?!example\.(?:org|net|com)\b)[\w.-]+\.[a-zA-Z]{2,}",
     "phone": r"(?<!\d)(?:0|\+82[- ]?)1[016789][- ]?\d{3,4}[- ]?\d{4}(?!\d)",
     "ip": r"\b(?!127\.|0\.0\.0\.0\b)(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b",
-    "path": r"(?:/(?:home|Users)/|[A-Za-z]:\\Users\\)[^/\\\s]+[/\\]",
-    "slack": r"\b[UWCTGD][A-Z0-9]{8,12}\b",
+    "path": r"(?:/(?:home|Users)/[^/\s]+/|/mnt/[a-z]/[^/\s]+/|[A-Za-z]:\\(?:Users|[A-Za-z0-9._-]+-root)\\|~/[\w.-]+/)",
+    "slack": r"\b(?!CIEDE2000\b)[UWCTGD](?=[A-Z0-9]*\d)[A-Z0-9]{8,12}\b",
+    "vault_path": r"""(?:\bsecret/data/[a-zA-Z0-9_/-]+|\bget_secret\(\s*['"][^'"]+['"]|--vault-path\s+\S+)""",
+    "youtube_channel_id": r"\bUC[A-Za-z0-9_-]{22}\b",
+    "hex_id": r"(?i:(?:account|zone|domain|cert|project|eas)[^\n]{0,24}\b[0-9a-f]{32,40}\b)",
+    "raw_uuid": r"(?<![/\w-])\b[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}\b(?![./](?:png|jpg|jpeg|webp|gif|svg))",
 }
 QUESTIONS = {
     "has_personal_info": "개인 식별 정보가 있는가?",
@@ -43,7 +47,7 @@ LEVELS = [
 def scan(text, blocklist=None):
     rules = list(RULES.items())
     if blocklist:
-        for category, entries in yaml.safe_load(blocklist.read_text()).items():
+        for category, entries in (yaml.safe_load(blocklist.read_text()) or {}).items():
             for entry in entries:
                 rules.append(
                     (
@@ -124,8 +128,10 @@ def screen(a):
                     break
             scores = {k: max(c[k] for c in chunks) for k in chunks[0]}
         fatal = any(h["category"] == "secret" for h in hits)
-        flagged = fatal or (
-            scores["score_10"] is not None and scores["score_10"] >= a.threshold
+        flagged = (
+            fatal
+            or bool(hits)
+            or (scores["score_10"] is not None and scores["score_10"] >= a.threshold)
         )
         item.update(
             reviewStatus="flagged" if flagged else "pending",
@@ -197,18 +203,24 @@ def screen(a):
 def verify_gate(a):
     root = a.export_dir
     report = json.loads(a.screening_report.read_text())
-    approved = (
-        set(yaml.safe_load(a.approvals.read_text())["approved_node_ids"])
-        if a.approvals
-        else set()
+    approvals = yaml.safe_load(a.approvals.read_text()) if a.approvals else {}
+    approved = set(approvals.get("approved_ids", [])) | set(
+        approvals.get("approved_node_ids", [])
     )
-    excluded = set(report["excluded_ids"])
+    local = json.loads(a.screening_report.with_name("sanitization.json").read_text())
+    raw_ids = set(local["excluded_ids"]) | set(local["exported_raw_ids"])
     path = root / "data/manifest.json"
     data = json.loads(path.read_text())
     items = data["items"]
     graph = json.loads((root / "data/graph.json").read_text())
-    validate_graph(graph, root, excluded)
-    if {n["nodeId"]: n["markdownPath"] for n in graph["nodes"]} != {
+    validate_graph(graph, root, raw_ids)
+    if a.blocklist:
+        for node in graph["nodes"]:
+            if scan(
+                "\n".join([node["title"], node["summary"], *node["tags"]]), a.blocklist
+            ):
+                raise ValueError("그래프 검사 적중 " + node["id"])
+    if {n["id"]: n["markdownPath"] for n in graph["nodes"]} != {
         i: m["path"] for i, m in items.items()
     }:
         raise ValueError("그래프와 문서 목록 불일치")
@@ -219,7 +231,7 @@ def verify_gate(a):
         raise ValueError("공개 문서 목록 불일치")
     for p in [path, root / "data/graph.json", *(root / "docs").rglob("*.md")]:
         text = p.read_text()
-        verify_no_excluded_leaks(text, excluded)
+        verify_no_raw_ids(text, raw_ids)
         if re.search(RULES["secret"], text):
             raise ValueError("비밀 토큰 발견")
     checked = {r["nodeId"]: r for r in report["items"]}
@@ -236,10 +248,12 @@ def verify_gate(a):
             or (not r and i not in data["changes"]["unchanged"])
         ):
             raise ValueError("채점 누락")
-        if (
-            score >= min(5, report["threshold"])
-            and i not in approved
-            and m["reviewStatus"] != "approved"
+        if i not in approved and (
+            (r and r["flagged"])
+            or m["reviewStatus"] == "flagged"
+            or (
+                score >= min(5, report["threshold"]) and m["reviewStatus"] != "approved"
+            )
         ):
             raise ValueError("미승인 문서 " + i)
         if i in approved:

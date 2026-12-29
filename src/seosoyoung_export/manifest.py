@@ -2,6 +2,8 @@ import json
 from datetime import datetime, timezone
 from hashlib import sha256
 
+from .sanitizer import public_id
+
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -19,6 +21,7 @@ def digest(path):
 
 
 def build(docs, out, prev, reports):
+    prev = {k if k.startswith("pub_") else public_id(k): v for k, v in prev.items()}
     items = {}
     changes = {k: [] for k in ("added", "modified", "unchanged", "removed")}
     for d in docs:
@@ -33,8 +36,7 @@ def build(docs, out, prev, reports):
         )
         changes[status].append(key)
         items[key] = dict(
-            nodeId=key,
-            cardId=d.node.card_id,
+            id=key,
             title=d.meta["title"],
             category=d.meta["category"],
             subcategory=d.meta["subcategory"],
