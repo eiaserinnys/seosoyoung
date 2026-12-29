@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/readme/01-header.png" width="560" alt="보석을 들고 인사하는 서소영"></p>
+<p align="center"><img src="assets/readme/01-header.png" width="560" alt="손에 노드를 올려놓고 인사하는 서소영"></p>
 
 # 서소영의 스킬 지도
 
-에이전트 서소영이 요청을 받으면 어떤 지침을 읽고 어떤 스킬을 불러오는지 보석 지도로 따라가 보세요.
+에이전트 서소영이 요청을 받으면 어떤 지침을 읽고 어떤 스킬을 불러오는지 스킬 지도로 따라가 보세요.
 
 [![Live Viewer](https://img.shields.io/badge/Live-Viewer-087f62)](https://seosoyoung.eiaserinnys.me/me)
 [![Rules 55](https://img.shields.io/badge/Rules-55-209578)](docs/rules/)
@@ -12,13 +12,13 @@
 ![Soulstream Atom](https://img.shields.io/badge/Soulstream-Atom-58658a)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab)](src/seosoyoung_export/README.md)
 
-## 보석 하나에 문서 하나
+## 노드 하나에 문서 하나
 
-<p align="center"><img src="assets/readme/02-overview.png" width="360" alt="보석 별자리를 따라가는 서소영"></p>
+<p align="center"><img src="assets/readme/02-overview.png" width="360" alt="지식 그래프의 연결을 따라가는 서소영"></p>
 
 **[라이브 뷰어 열기](https://seosoyoung.eiaserinnys.me/me)**
 
-실제 운영 중인 서소영의 지침을 정적 마크다운과 지식 그래프로 공개합니다. 보석 288개는 판단 기준을 담은 규칙 55개, 작업 절차를 담은 스킬 134개, 상황에 맞는 자료를 고르는 카탈로그 99개입니다. 보석 사이의 선 422개는 문서 간 관계를 보여 줍니다.
+실제 운영 중인 서소영의 지침을 정적 마크다운과 지식 그래프로 공개합니다. 노드 288개는 판단 기준을 담은 규칙 55개, 작업 절차를 담은 스킬 134개, 상황에 맞는 자료를 고르는 카탈로그 99개입니다. 노드 사이의 연결 422개는 문서 간 관계를 보여 줍니다.
 
 [그래프](data/graph.json)의 `seosoyoung` 프로필은 전체 1,284,209자를 한꺼번에 읽지 않고 필수 규칙과 색인 **41,455자**로 시작합니다. 작업 단계에 맞춰 필요한 문서만 추가로 읽습니다. 다이제스트 시연에서는 글쓰기 스킬에 이어 삽화 제작과 문장 검수 등 관련 절차까지 불러오면 누적 글자 수가 **88,580자**가 됩니다.
 
@@ -30,9 +30,9 @@
 
 ## 지도를 탐색하고 내 도구에 연결하기
 
-<p align="center"><img src="assets/readme/03-usage.png" width="360" alt="노트에서 보석 책갈피를 고르는 서소영"></p>
+<p align="center"><img src="assets/readme/03-usage.png" width="360" alt="노트에서 노드가 그려진 책갈피를 고르는 서소영"></p>
 
-1. **시연 보기**. [지도](https://seosoyoung.eiaserinnys.me/me)에서 **동적 로딩 시연 보기**를 누르고 다이제스트 포스트를 선택하세요. 단계마다 어떤 보석이 켜지고 읽은 글자 수가 얼마나 늘어나는지 볼 수 있습니다.
+1. **시연 보기**. [지도](https://seosoyoung.eiaserinnys.me/me)에서 **동적 로딩 시연 보기**를 누르고 다이제스트 포스트를 선택하세요. 단계마다 어떤 노드가 켜지고 읽은 글자 수가 얼마나 늘어나는지 볼 수 있습니다.
 2. **문서 읽기**. [전체 색인](docs/INDEX.md)에서 필요한 절차를 찾거나 [마크다운 폴더](docs/)에서 직접 여세요. 예를 들어 [치비 삽화 생성](docs/skills/generate-chibi-seosoyoung.md)에는 이 페이지의 그림을 그린 기준이 있습니다.
 3. **뷰어 만들기**. 각 노드의 `id`를 키로 삼고 연결의 `source`와 `target`을 해당 노드에 연결하세요. 문서를 선택하면 `markdownPath`를 열고, 다음 동기화 때는 매니페스트의 `sha256`을 비교해 바뀐 파일만 읽을 수 있습니다.
 4. **내 Atom에서 내보내기**. 기존 CLI 문서는 [익스포트 도구 폴더](src/seosoyoung_export/README.md)로 옮겼습니다. 설치 명령은 저장소 루트에서 실행하세요.
