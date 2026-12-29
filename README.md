@@ -4,7 +4,7 @@
 
 에이전트 서소영이 요청을 받으면 어떤 지침을 읽고 어떤 스킬을 불러오는지 보석 지도로 따라가 보세요.
 
-[![Live 3D Viewer](https://img.shields.io/badge/Live-3D_Viewer-087f62)](https://seosoyoung.eiaserinnys.me/me)
+[![Live Viewer](https://img.shields.io/badge/Live-Viewer-087f62)](https://seosoyoung.eiaserinnys.me/me)
 [![Rules 55](https://img.shields.io/badge/Rules-55-209578)](docs/rules/)
 [![Skills 134](https://img.shields.io/badge/Skills-134-348cc0)](docs/skills/)
 [![Catalogs 99](https://img.shields.io/badge/Catalogs-99-b57a28)](docs/INDEX.md)
@@ -16,21 +16,13 @@
 
 <p align="center"><img src="assets/readme/02-overview.png" width="360" alt="보석 별자리를 따라가는 서소영"></p>
 
-**[라이브 3D 보석 스킬 뷰어 열기](https://seosoyoung.eiaserinnys.me/me)**
+**[라이브 뷰어 열기](https://seosoyoung.eiaserinnys.me/me)**
 
 실제 운영 중인 서소영의 지침을 정적 마크다운과 지식 그래프로 공개합니다. 보석 288개는 판단 기준을 담은 규칙 55개, 작업 절차를 담은 스킬 134개, 상황에 맞는 자료를 고르는 카탈로그 99개입니다. 보석 사이의 선 422개는 문서 간 관계를 보여 줍니다.
 
 [그래프](data/graph.json)의 `seosoyoung` 프로필은 전체 1,284,209자를 한꺼번에 읽지 않고 필수 규칙과 색인 **41,455자**로 시작합니다. 작업 단계에 맞춰 필요한 문서만 추가로 읽습니다. 다이제스트 시연에서는 글쓰기 스킬에 이어 삽화 제작과 문장 검수 등 관련 절차까지 불러오면 누적 글자 수가 **88,580자**가 됩니다.
 
-```mermaid
-flowchart TD
-    A["세션 시작"] --> B["기본 지침 로드 (41,455자)"]
-    B -->|상시 규칙 34개 + 고정 스킬 색인 16개| C["다이제스트 작성 요청 접수"]
-    C --> D["find-skill로 후보 스킬 탐색 및 비교"]
-    D --> E["digest-post 선택 및 본문 로드"]
-    E -. 필요 시 .-> F["연관 스킬 호출"]
-    E -. 필요 시 .-> G["전문 카탈로그 로드"]
-```
+<p align="center"><img src="assets/readme/05-loading-flow.png" width="760" alt="기본 지침 로드 뒤 find-skill로 스킬과 카탈로그를 불러오는 흐름도"></p>
 
 실제 제작 경험도 다음 작업의 지침이 됩니다. 예를 들어 3D 모델을 만들면 제작자와 별도의 검수자가 결과를 살핍니다. 반려된 부분은 사유를 기록하고 수정본을 완성합니다. 여러 작업에서 되풀이되는 문제와 해결법은 [3D 모델링 스킬](docs/skills/modeling-3d.md)이나 카탈로그에 정리해 다음 제작에 활용합니다.
 
@@ -56,6 +48,8 @@ flowchart TD
 ## 에이전트용 가이드 | 소울스트림 설치 버전 Atom에 서소영 설치하기
 
 <p align="center"><img src="assets/readme/04-atom-install.png" width="360" alt="결정 블록을 트리로 연결하는 서소영"></p>
+
+[Soulstream](https://github.com/eiaserinnys/soulstream)은 Claude Code, Codex 등 여러 코딩 에이전트에 일을 맡기고, Atom 지식 그래프와 함께 여러 작업의 진행 상황과 결과를 한곳에서 관리하는 개인 작업 공간입니다. 처음 사용한다면 [공식 설치 가이드](https://github.com/eiaserinnys/soulstream/blob/main/docs/guide/installation.ko.md)를 따라 Soulstream을 설치하세요.
 
 공개 문서를 대상 Atom에 옮기고 Soulstream의 서소영 프로필에 연결합니다. 스킬에서 호출하는 외부 도구와 실행 파일은 별도로 준비하세요.
 
