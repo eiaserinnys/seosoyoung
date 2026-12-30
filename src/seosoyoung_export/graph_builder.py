@@ -141,7 +141,7 @@ def build(docs, links, cfg, bindings):
         n["profiles"] = [
             p["id"]
             for p in profiles
-            if key in p["alwaysRuleIds"] or key in p["pinnedSkillIds"]
+            if any(key in p[field] for field in BINDINGS.values())
         ]
         n["loadMode"] = {
             "catalog": "catalog",
