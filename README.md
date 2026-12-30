@@ -52,7 +52,7 @@
 
 [라이브 뷰어](https://seosoyoung.eiaserinnys.me/me)에서 참고 자료를 모아 블로그 글을 쓰는 작업인 **다이제스트 포스트**를 선택해 보세요. 처음에는 필수 규칙 38,492자와 스킬 색인 2,963자를 읽습니다. 글쓰기 스킬에 이어 삽화 제작과 문장 검수 절차까지 불러오면 누적 **88,580자**가 됩니다.
 
-<p align="center"><img src="assets/readme/05-loading-flow.png" width="760" alt="기본 지침 로드 뒤 find-skill로 스킬과 카탈로그를 불러오는 흐름도"></p>
+<p align="center"><a href="https://seosoyoung.eiaserinnys.me/me"><img src="assets/readme/05-live-viewer-demo.gif" width="840" alt="라이브 뷰어에서 동적 로딩 시연으로 스킬을 탐색하고 문서를 여는 모습"></a></p>
 
 ## 저장소 활용하기
 
@@ -84,17 +84,11 @@
 - Soulstream 기본 포트는 `:5200`입니다. `GET /api/agent-profiles/seosoyoung`으로 대상 프로필을 조회하고 기존 설정을 보관하세요. 프로필이 없으면 설치 환경에서 먼저 생성하세요. 쓰기 권한과 MCP `set_agent_atom_contexts`, `update_agent_profile` 또는 REST `PUT /api/agent-profiles/{id}` 지원 여부를 확인하세요.
 - 클린 설치 때 생성되는 `config/.atom-seed-map.json`을 설치 디렉터리에서 찾으세요. 파일이 없거나 UUID가 조회되지 않으면 대상 Atom에서 루트부터 조회하세요.
 
-### 2. 설치할 문서 추리기
+### 2. 공개 문서 전체 가져오기
 
-저장소 루트에서 서소영의 네 목록을 확인하세요.
+`data/graph.json`의 `nodes` 전체를 `id`로 색인하고 각 `markdownPath`가 가리키는 `docs/`의 공개 문서 288개 전체를 가져오세요. 서소영의 네 목록에서 연결을 따라가면 234개만 닿아 모델링과 숏츠 스킬이 빠집니다. 프로필에 연결할 문서는 5단계에서 따로 정합니다.
 
-```sh
-jq '.profiles[] | select(.id == "seosoyoung") | {alwaysRuleIds, scopedRuleIds, pinnedSkillIds, extendedSkillIds}' data/graph.json
-```
-
-`nodes`를 `id`로 색인하고 네 목록의 합집합에서 시작하세요. `parentId`를 따라 상위 노드를 포함하고 `edges`에서 호출하거나 참조하는 스킬과 카탈로그를 확인하세요. 이미 방문한 ID는 건너뜁니다. 각 `markdownPath`가 가리키는 `docs/` 파일에서 YAML 머리말과 본문을 분리하고 스킬 설명과 태그는 색인용으로 보존하세요.
-
-스키마 v1.1에서는 종류를 `category`, 분류를 `subcategory`, 로딩 조건을 `loadMode`와 프로필별 목록에서 읽으세요.
+각 파일의 YAML 머리말과 본문을 분리하고 설명과 태그를 색인용으로 보존하세요. 스키마 v1.1에서는 종류를 `category`, 분류를 `subcategory`, 로딩 조건을 `loadMode`와 프로필별 목록에서 읽으세요.
 
 ### 3. 기본 시드와 대조하기
 
@@ -104,9 +98,17 @@ jq '.profiles[] | select(.id == "seosoyoung") | {alwaysRuleIds, scopedRuleIds, p
 
 1. `parentId`가 null이면 분류와 문서 경로로 대상 루트를 정하세요. 공통 스킬과 카탈로그는 공통 트리에 두고 서소영 전용 규칙은 서소영의 rules 아래에 둡니다.
 2. 부모의 대상 UUID가 정해진 뒤 Atom MCP 또는 `POST /batch`로 없는 자식을 생성하세요. 공개 `pub_*` ID나 원본 익스포트 UUID를 생성 ID로 지정하지 마세요. 응답을 받을 때마다 `pub_* → 대상 Atom UUID` 매핑을 설치 환경에 저장하세요. 기존 문서도 같은 표에 기록합니다.
-3. 모든 매핑을 확보한 뒤 본문의 내부 링크와 노드 참조를 다시 읽으세요. 상대 경로는 참조 문서 기준으로 해석해 `markdownPath`와 대조하고 Atom 참조에는 대상 UUID를 쓰세요. 외부 URL은 유지합니다. 대상이 빠진 내부 참조는 누락된 문서를 먼저 설치한 뒤 연결하세요.
+3. `docs/skills/`와 `docs/catalogs/`에서 스킬과 카탈로그마다 해당 루트 바로 아래에 색인 카드(depth-1, `card_type: structure`)를 만들고 그 아래에 본문 카드(depth-2, `card_type: knowledge`)를 만드세요. 스킬 본문은 `SKILL.md`, 카탈로그 본문은 `CATALOG.md`로 이름을 붙이세요. 공개본은 자식이 하나면 부모와 자식을 한 파일로 합치므로 머리말을 뺀 마크다운을 본문 카드에 넣으세요. 본문이 별도 파일로 남아 있으면 그 파일을 사용하고 같은 카드를 두 번 만들지 마세요.
+4. 색인 카드에는 코드 울타리 없이 순수 YAML만 쓰세요. 공개본에서 빠진 `body_node_id`에는 방금 만든 본문 카드의 `node_id`를 넣으세요. 카탈로그는 머리말의 `axis`, `applies_to`, `sample_cues`를 보존하고 빠진 `composition`을 복원하세요. 여러 축을 함께 조합하면 `orthogonal`, 같은 축에서 하나만 고르면 `bundle`입니다. Soulstream은 `composition`이나 `body_node_id`가 빠진 카탈로그를 건너뜁니다.
+5. 모든 매핑을 확보한 뒤 본문의 내부 링크와 노드 참조를 다시 읽으세요. 상대 경로는 참조 문서 기준으로 해석해 `markdownPath`와 대조하고 Atom 참조에는 대상 UUID를 쓰세요. 외부 URL은 유지합니다. 대상이 빠진 내부 참조는 누락된 문서를 먼저 설치한 뒤 연결하세요.
 
 ### 5. Soulstream 프로필 연결하기
+
+저장소 루트에서 서소영의 네 목록을 확인하고 설치한 문서의 대상 UUID로 바꿔 상시 규칙, 조건부 규칙, 고정 스킬, 확장 스킬을 각각 연결하세요.
+
+```sh
+jq '.profiles[] | select(.id == "seosoyoung") | {alwaysRuleIds, scopedRuleIds, pinnedSkillIds, extendedSkillIds}' data/graph.json
+```
 
 공유 스킬 루트 UUID를 `SKILL_CATALOG_NODE_ID`, 공유 도메인 카탈로그 루트 UUID를 `DOMAIN_CATALOG_NODE_ID`에 연결하세요. 서소영의 skills에는 고정 스킬 16개의 색인과 대상 본문 UUID를 연결하고 확장 스킬은 공통 트리에서 찾을 수 있게 두세요.
 

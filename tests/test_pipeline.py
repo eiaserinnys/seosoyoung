@@ -294,3 +294,32 @@ def test_low_score_and_verify(mock, run, tmp_path):
         )
         assert main(verify) == 1
         file.write_text(orig)
+
+
+def test_scoped_and_extended_membership(run, tmp_path):
+    cfg = tmp_path / "config.yaml"
+    data = yaml.safe_load(cfg.read_text())
+    data["roots"].append(
+        dict(
+            node_id=uid(8),
+            mode="rules",
+            category="rule",
+            subcategory="base",
+            output_dir="docs/rules",
+        )
+    )
+    data["profiles"] = [
+        dict(
+            id="app",
+            label="app",
+            scoped_root_ids=[uid(8)],
+            extended_skill_root_ids=[uid(3)],
+        )
+    ]
+    cfg.write_text(yaml.safe_dump(data))
+    run(node(3, "extra"), extra=[node(8, "rule", "abc")])
+    graph = read(tmp_path / "data/graph.json")
+    assert {n["title"]: n["profiles"] for n in graph["nodes"]} == {
+        "rule": ["app"],
+        "extra": ["app"],
+    }
